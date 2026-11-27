@@ -2,7 +2,7 @@
 // Dane (próby, zdjęcia, wywiady, meldunki) są w pamięci przeglądarki i service worker ich nie dotyka.
 // Po każdej zmianie plików podbij numer wersji.
 const PREFIX = 'eod-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,8 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // tylko pliki aplikacji z tego samego adresu — żadnych zapytań do innych serwerów
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(cached => {
       const net = fetch(e.request).then(res => {

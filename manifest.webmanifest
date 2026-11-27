@@ -1,6 +1,6 @@
 {
-  "name": "Energy Optimization Dashboard",
-  "short_name": "EOD Dashboard",
+  "name": "Energiae Optimae Dux",
+  "short_name": "EOD",
   "description": "EOD: blast and fragment zones, TNT equivalent, RSP trials database, interviews, EO 200 / EO 300. Works offline.",
   "lang": "pl",
   "start_url": "./",
